@@ -36,8 +36,8 @@ def hitung_rute():
     if not titik_jemput or titik_jemput not in GRAPH_PETA.nodes:
         return jsonify({"error": "Titik jemput tidak valid atau belum dipilih."}), 400
 
-    if not isinstance(daftar_tujuan, list) or len(daftar_tujuan) == 0:
-        return jsonify({"error": "Pilih minimal satu titik tujuan."}), 400
+    if not isinstance(daftar_tujuan, list) or len(daftar_tujuan) < 2:
+        return jsonify({"error": "Pilih minimal dua titik tujuan."}), 400
 
     for tujuan in daftar_tujuan:
         if tujuan not in GRAPH_PETA.nodes:
@@ -94,10 +94,10 @@ def telusur_graph():
     if metode == "keterhubungan":
         return jsonify(cek_keterhubungan(GRAPH_PETA, mulai))
     if metode == "dijkstra_tree":
-        tujuan_valid = tujuan if tujuan in GRAPH_PETA.nodes else mulai
+        tujuan_valid = tujuan if tujuan in GRAPH_PETA.nodes else None
         return jsonify(dijkstra(GRAPH_PETA, mulai, tujuan_valid))
 
-    return jsonify({"error": "Metode tidak dikenali. Gunakan bfs, dfs, atau keterhubungan."}), 400
+    return jsonify({"error": "Metode tidak dikenali. Gunakan bfs, dfs, keterhubungan, atau dijkstra_tree."}), 400
 
 
 if __name__ == "__main__":

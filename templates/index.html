@@ -446,7 +446,7 @@
             <h3>Coba Sendiri</h3>
             <ul class="step-list">
               <li><span class="step-num">1</span><span>Klik satu lokasi di peta sebagai <strong>titik jemput</strong>.</span></li>
-              <li><span class="step-num">2</span><span>Klik satu atau beberapa lokasi lain sebagai <strong>titik tujuan</strong> (berurutan 1, 2, 3...).</span></li>
+              <li><span class="step-num">2</span><span>Klik minimal 2 lokasi lain sebagai <strong>titik tujuan</strong> (berurutan 1, 2, 3...).</span></li>
               <li><span class="step-num">3</span><span>Jalankan perhitungan rute, bandingkan hasilnya, lalu jalankan <strong>Animasi Kurir</strong>.</span></li>
             </ul>
 
@@ -793,7 +793,7 @@
         elTujuan.innerHTML = `<span class="muted">Belum dipilih</span>`;
       }
 
-      const siapHitung = Boolean(titikJemput && daftarTujuan.length > 0);
+      const siapHitung = Boolean(titikJemput && daftarTujuan.length >= 2);
       document.getElementById("btn-urutan").disabled = !siapHitung;
       document.getElementById("btn-greedy").disabled = !siapHitung;
       document.getElementById("btn-bandingkan").disabled = !siapHitung;
@@ -828,7 +828,7 @@
     }
 
     async function hitungRute(modeTampil) {
-      if (!titikJemput || daftarTujuan.length === 0) return;
+      if (!titikJemput || daftarTujuan.length < 2) return;
 
       hentikanAnimasiKurir();
       sembunyikanStatus();

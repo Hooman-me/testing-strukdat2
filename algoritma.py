@@ -3,12 +3,13 @@ import heapq
 from graph import Graph
 
 
-def dijkstra(graph: Graph, asal: str, tujuan: str) -> dict:
+def dijkstra(graph: Graph, asal: str, tujuan: str | None = None) -> dict:
     """
-    Mencari jalur terpendek dengan algoritma Dijkstra
-    Priority Queue
+    Mencari jalur terpendek dengan algoritma Dijkstra (Priority Queue).
+    Jika `tujuan` bernilai None, penelusuran dijalankan ke seluruh Graph
+    untuk membentuk Shortest-Path Tree lengkap dari `asal`.
     """
-    if asal not in graph.nodes or tujuan not in graph.nodes:
+    if asal not in graph.nodes or (tujuan is not None and tujuan not in graph.nodes):
         return {
             "asal": asal,
             "tujuan": tujuan,
@@ -34,7 +35,7 @@ def dijkstra(graph: Graph, asal: str, tujuan: str) -> dict:
             continue
         sudah_final.add(node_sekarang)
 
-        if node_sekarang == tujuan:
+        if tujuan is not None and node_sekarang == tujuan:
             break
 
         for tetangga, bobot in graph.get_tetangga(node_sekarang).items():
@@ -45,6 +46,23 @@ def dijkstra(graph: Graph, asal: str, tujuan: str) -> dict:
                 jarak[tetangga] = jarak_baru
                 parent[tetangga] = node_sekarang
                 heapq.heappush(pq, (jarak_baru, tetangga))
+
+    # Kumpulan edge pembentuk Shortest-Path Tree dari `asal`
+    tree_edges = [
+        {"parent": p, "child": node, "jarak_kumulatif": round(jarak[node], 2)}
+        for node, p in parent.items()
+        if p is not None and jarak[node] != float("inf")
+    ]
+
+    if tujuan is None:
+        return {
+            "asal": asal,
+            "tujuan": None,
+            "dapat_dijangkau": True,
+            "jarak": None,
+            "path": [],
+            "tree_edges": tree_edges,
+        }
 
     # Rekonstruksi jalur dari tujuan kembali ke asal
     if jarak[tujuan] == float("inf"):
@@ -63,13 +81,6 @@ def dijkstra(graph: Graph, asal: str, tujuan: str) -> dict:
         path.append(cursor)
         cursor = parent[cursor]
     path.reverse()
-
-    # Kumpulan edge pembentuk Shortest-Path Tree dari `asal`
-    tree_edges = [
-        {"parent": p, "child": node, "jarak_kumulatif": round(jarak[node], 2)}
-        for node, p in parent.items()
-        if p is not None and jarak[node] != float("inf")
-    ]
 
     return {
         "asal": asal,

@@ -84,6 +84,32 @@ class TestNavigasiMultiTujuan(unittest.TestCase):
         self.assertEqual(resp_telusur.status_code, 200)
         self.assertEqual(resp_telusur.get_json()["jumlah_dikunjungi"], 14)
 
+        resp_tree = self.client.post(
+            "/telusur",
+            json={"metode": "dijkstra_tree", "mulai": "Bundaran ITS"},
+        )
+        self.assertEqual(resp_tree.status_code, 200)
+        data_tree = resp_tree.get_json()
+        self.assertTrue(data_tree["dapat_dijangkau"])
+        self.assertEqual(len(data_tree["tree_edges"]), 13)
+
+        resp_satu_tujuan = self.client.post(
+            "/hitung-rute",
+            json={
+                "titik_jemput": "Bundaran ITS",
+                "daftar_tujuan": ["Asrama Haji"],
+            },
+        )
+        self.assertEqual(resp_satu_tujuan.status_code, 400)
+
+    def test_dijkstra_shortest_path_tree_tanpa_tujuan(self):
+        hasil = dijkstra(self.graph, "Bundaran ITS")
+        self.assertTrue(hasil["dapat_dijangkau"])
+        self.assertIsNone(hasil["tujuan"])
+        self.assertIsNone(hasil["jarak"])
+        self.assertEqual(hasil["path"], [])
+        self.assertEqual(len(hasil["tree_edges"]), 13)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
