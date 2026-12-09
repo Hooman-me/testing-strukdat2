@@ -65,37 +65,17 @@
       background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);
       border: 1px solid var(--border);
       border-radius: 24px;
-      padding: 20px 24px;
+      padding: 18px 24px;
       margin-bottom: 18px;
       box-shadow: var(--shadow-sm);
     }
 
-    .badge-matkul {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--accent-soft);
-      color: var(--accent-dark);
-      border: 1px solid var(--accent-border);
-      border-radius: 999px;
-      padding: 4px 12px;
-      font-size: 12px;
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-
     h1 {
-      margin: 0 0 6px 0;
+      margin: 0;
       font-size: 26px;
       font-weight: 800;
       letter-spacing: -0.02em;
       color: var(--ink);
-    }
-
-    .subtitle {
-      margin: 0;
-      color: var(--muted);
-      font-size: 14px;
     }
 
     /* Tabs */
@@ -313,42 +293,43 @@
     }
 
     .btn:disabled {
-      opacity: 0.45;
+      opacity: 0.72;
+      filter: saturate(0.75);
       cursor: not-allowed;
     }
 
     .btn-primary {
-      background: var(--accent);
-      border-color: var(--accent);
+      background: #007a0e;
+      border-color: #007a0e;
       color: #ffffff;
       box-shadow: var(--shadow-green);
     }
 
     .btn-primary:hover:not(:disabled) {
-      background: var(--accent-dark);
-      border-color: var(--accent-dark);
+      background: #005f0a;
+      border-color: #005f0a;
     }
 
     .btn-seq {
-      background: #eff6ff;
-      border-color: #bfdbfe;
-      color: #1d4ed8;
+      background: #1d4ed8;
+      border-color: #1d4ed8;
+      color: #ffffff;
     }
 
     .btn-seq:hover:not(:disabled) {
-      background: #dbeafe;
-      border-color: #93c5fd;
+      background: #1e40af;
+      border-color: #1e40af;
     }
 
     .btn-greedy {
-      background: var(--accent-soft);
-      border-color: var(--accent-border);
-      color: var(--accent-dark);
+      background: #047857;
+      border-color: #047857;
+      color: #ffffff;
     }
 
     .btn-greedy:hover:not(:disabled) {
-      background: #d1f4d6;
-      border-color: var(--accent);
+      background: #065f46;
+      border-color: #065f46;
     }
 
     .btn-courier {
@@ -517,12 +498,7 @@
 <body>
   <div class="container">
     <header>
-      <span class="badge-matkul">Struktur Data dan Analisa Algoritma (EC234303)</span>
-      <h1>Proyek 2 — Aplikasi Navigasi Multi Tujuan</h1>
-      <p class="subtitle">
-        Pilih satu titik jemput dan beberapa titik tujuan di peta Surabaya Timur, lalu bandingkan rute
-        <strong>Sesuai Urutan</strong> dan <strong>Otomatis (Greedy + Dijkstra)</strong>.
-      </p>
+      <h1>Aplikasi Navigasi Multi Tujuan</h1>
     </header>
 
     <!-- Tab Navigasi -->
