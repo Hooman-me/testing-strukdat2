@@ -623,7 +623,7 @@
         <h2>Representasi Graph Peta (Undirected Weighted Graph)</h2>
         <p class="muted">
           Peta direpresentasikan sebagai <strong>Graph tidak berarah dan berbobot</strong> menggunakan
-          <strong>Adjacency List (Dictionary Python)</strong>. Setiap node menyimpan lokasi nyata di Surabaya Timur,
+          <strong>Adjacency List (Dictionary Python)</strong>. Setiap node menyimpan lokasi nyata di seluruh Surabaya,
           sedangkan bobot edge dihitung dengan rumus <strong>Haversine</strong> (dalam kilometer).
         </p>
         <div id="ringkasan-graph" class="selection-box">Memuat data Graph...</div>
@@ -749,9 +749,9 @@
       });
     });
 
-    // Inisialisasi Peta Leaflet
+    // Inisialisasi Peta Leaflet (cakupan seluruh Surabaya)
     function initMap() {
-      map = L.map("map").setView([-7.2805, 112.7935], 14);
+      map = L.map("map").setView([-7.275, 112.745], 12);
       L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
         maxZoom: 19,
         attribution: "&copy; OpenStreetMap contributors",
@@ -765,6 +765,11 @@
       gambarEdgeDasar();
       gambarNodeMarkers();
       isiTabGraph();
+
+      const semuaKoordinat = Object.values(dataGraph.nodes).map((n) => [n.lat, n.lng]);
+      if (semuaKoordinat.length > 0 && map) {
+        map.fitBounds(semuaKoordinat, { padding: [32, 32] });
+      }
     }
 
     function gambarEdgeDasar() {

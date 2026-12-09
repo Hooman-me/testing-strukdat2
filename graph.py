@@ -1,6 +1,6 @@
 import math
 
-# Daftar 14 lokasi nyata di kawasan Surabaya Timur / sekitar ITS
+# Daftar 29 lokasi nyata di seluruh kawasan Surabaya (Timur, Pusat, Utara, Barat, Selatan)
 DATA_LOKASI = {
     "Kampus C Unair": {
         "lat": -7.2665,
@@ -72,6 +72,81 @@ DATA_LOKASI = {
         "lng": 112.8075,
         "keterangan": "Kawasan Pakuwon City / East Coast",
     },
+    "Kenjeran Park": {
+        "lat": -7.2485,
+        "lng": 112.7966,
+        "keterangan": "Kawasan Wisata Pantai Kenjeran",
+    },
+    "Jembatan Suramadu": {
+        "lat": -7.1856,
+        "lng": 112.7801,
+        "keterangan": "Akses Jembatan Suramadu Sisi Surabaya",
+    },
+    "Tanjung Perak": {
+        "lat": -7.2035,
+        "lng": 112.7336,
+        "keterangan": "Pelabuhan Tanjung Perak Surabaya Utara",
+    },
+    "Ampel": {
+        "lat": -7.2300,
+        "lng": 112.7429,
+        "keterangan": "Kawasan Wisata Religi Sunan Ampel",
+    },
+    "Tugu Pahlawan": {
+        "lat": -7.2458,
+        "lng": 112.7378,
+        "keterangan": "Monumen Tugu Pahlawan Surabaya Pusat",
+    },
+    "Balai Kota Surabaya": {
+        "lat": -7.2591,
+        "lng": 112.7465,
+        "keterangan": "Balai Kota & Taman Surya Surabaya",
+    },
+    "Tunjungan Plaza": {
+        "lat": -7.2622,
+        "lng": 112.7385,
+        "keterangan": "Pusat Perbelanjaan Tunjungan Plaza",
+    },
+    "Stasiun Gubeng": {
+        "lat": -7.2654,
+        "lng": 112.7521,
+        "keterangan": "Stasiun Kereta Api Surabaya Gubeng",
+    },
+    "Kebun Binatang": {
+        "lat": -7.2959,
+        "lng": 112.7367,
+        "keterangan": "Kebun Binatang Surabaya (KBS)",
+    },
+    "Royal Plaza": {
+        "lat": -7.3088,
+        "lng": 112.7347,
+        "keterangan": "Pusat Perbelanjaan Royal Plaza Wonokromo",
+    },
+    "Terminal Bungurasih": {
+        "lat": -7.3514,
+        "lng": 112.7244,
+        "keterangan": "Terminal Purabaya (Bungurasih) Surabaya Selatan",
+    },
+    "UPN Veteran": {
+        "lat": -7.3333,
+        "lng": 112.7885,
+        "keterangan": "UPN Veteran Jawa Timur (Rungkut)",
+    },
+    "Pakuwon Mall": {
+        "lat": -7.2889,
+        "lng": 112.6756,
+        "keterangan": "Pakuwon Mall Surabaya Barat",
+    },
+    "Unesa Lidah": {
+        "lat": -7.3005,
+        "lng": 112.6730,
+        "keterangan": "Universitas Negeri Surabaya Kampus Lidah Wetan",
+    },
+    "CitraLand": {
+        "lat": -7.2911,
+        "lng": 112.6540,
+        "keterangan": "Kawasan CitraLand Surabaya Barat",
+    },
 }
 
 # Daftar hubungan jalan dua arah (Undirected Edges) antar lokasi
@@ -98,6 +173,40 @@ DAFTAR_JALAN = [
     ("Hang Tuah", "Pasar Keputih"),
     ("Pasar Keputih", "Terminal Keputih"),
     ("Pasar Keputih", "Pakuwon City"),
+    # Koneksi Surabaya Utara, Pusat, Barat, dan Selatan
+    ("Jembatan Suramadu", "Kenjeran Park"),
+    ("Jembatan Suramadu", "Tanjung Perak"),
+    ("Jembatan Suramadu", "Ampel"),
+    ("Tanjung Perak", "Ampel"),
+    ("Tanjung Perak", "Tugu Pahlawan"),
+    ("Ampel", "Tugu Pahlawan"),
+    ("Ampel", "Kenjeran Park"),
+    ("Kenjeran Park", "Kampus C Unair"),
+    ("Kenjeran Park", "Pakuwon City"),
+    ("Tugu Pahlawan", "Balai Kota Surabaya"),
+    ("Tugu Pahlawan", "Tunjungan Plaza"),
+    ("Balai Kota Surabaya", "Tunjungan Plaza"),
+    ("Balai Kota Surabaya", "Stasiun Gubeng"),
+    ("Tunjungan Plaza", "Stasiun Gubeng"),
+    ("Tunjungan Plaza", "Kebun Binatang"),
+    ("Tunjungan Plaza", "Pakuwon Mall"),
+    ("Stasiun Gubeng", "Kampus C Unair"),
+    ("Stasiun Gubeng", "Galaxy Mall"),
+    ("Stasiun Gubeng", "Kebun Binatang"),
+    ("CitraLand", "Pakuwon Mall"),
+    ("CitraLand", "Unesa Lidah"),
+    ("Pakuwon Mall", "Unesa Lidah"),
+    ("Pakuwon Mall", "Kebun Binatang"),
+    ("Unesa Lidah", "Royal Plaza"),
+    ("Unesa Lidah", "Terminal Bungurasih"),
+    ("Kebun Binatang", "Royal Plaza"),
+    ("Kebun Binatang", "Asrama Haji"),
+    ("Royal Plaza", "Terminal Bungurasih"),
+    ("Royal Plaza", "UPN Veteran"),
+    ("Terminal Bungurasih", "UPN Veteran"),
+    ("UPN Veteran", "Asrama Haji"),
+    ("UPN Veteran", "Hang Tuah"),
+    ("UPN Veteran", "Terminal Keputih"),
 ]
 
 

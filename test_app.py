@@ -19,8 +19,8 @@ class TestNavigasiMultiTujuan(unittest.TestCase):
     def test_graph_terhubung_penuh(self):
         status = cek_keterhubungan(self.graph)
         self.assertTrue(status["terhubung"])
-        self.assertEqual(status["jumlah_terjangkau"], 14)
-        self.assertEqual(status["total_node"], 14)
+        self.assertEqual(status["jumlah_terjangkau"], 29)
+        self.assertEqual(status["total_node"], 29)
 
     def test_dijkstra_jalur_terpendek(self):
         hasil = dijkstra(self.graph, "Kampus C Unair", "Bundaran ITS")
@@ -53,8 +53,8 @@ class TestNavigasiMultiTujuan(unittest.TestCase):
     def test_bfs_dan_dfs_mengunjungi_semua_node(self):
         res_bfs = bfs(self.graph, "Bundaran ITS")
         res_dfs = dfs(self.graph, "Bundaran ITS")
-        self.assertEqual(res_bfs["jumlah_dikunjungi"], 14)
-        self.assertEqual(res_dfs["jumlah_dikunjungi"], 14)
+        self.assertEqual(res_bfs["jumlah_dikunjungi"], 29)
+        self.assertEqual(res_dfs["jumlah_dikunjungi"], 29)
 
     def test_api_endpoints(self):
         resp_home = self.client.get("/")
@@ -63,8 +63,8 @@ class TestNavigasiMultiTujuan(unittest.TestCase):
         resp_graph = self.client.get("/graph")
         self.assertEqual(resp_graph.status_code, 200)
         data_graph = resp_graph.get_json()
-        self.assertEqual(data_graph["jumlah_node"], 14)
-        self.assertEqual(data_graph["jumlah_edge"], 22)
+        self.assertEqual(data_graph["jumlah_node"], 29)
+        self.assertEqual(data_graph["jumlah_edge"], 55)
 
         resp_rute = self.client.post(
             "/hitung-rute",
@@ -82,7 +82,7 @@ class TestNavigasiMultiTujuan(unittest.TestCase):
             json={"metode": "bfs", "mulai": "Bundaran ITS"},
         )
         self.assertEqual(resp_telusur.status_code, 200)
-        self.assertEqual(resp_telusur.get_json()["jumlah_dikunjungi"], 14)
+        self.assertEqual(resp_telusur.get_json()["jumlah_dikunjungi"], 29)
 
         resp_tree = self.client.post(
             "/telusur",
@@ -91,7 +91,7 @@ class TestNavigasiMultiTujuan(unittest.TestCase):
         self.assertEqual(resp_tree.status_code, 200)
         data_tree = resp_tree.get_json()
         self.assertTrue(data_tree["dapat_dijangkau"])
-        self.assertEqual(len(data_tree["tree_edges"]), 13)
+        self.assertEqual(len(data_tree["tree_edges"]), 28)
 
         resp_satu_tujuan = self.client.post(
             "/hitung-rute",
@@ -108,7 +108,7 @@ class TestNavigasiMultiTujuan(unittest.TestCase):
         self.assertIsNone(hasil["tujuan"])
         self.assertIsNone(hasil["jarak"])
         self.assertEqual(hasil["path"], [])
-        self.assertEqual(len(hasil["tree_edges"]), 13)
+        self.assertEqual(len(hasil["tree_edges"]), 28)
 
 
 if __name__ == "__main__":
